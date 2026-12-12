@@ -27,11 +27,70 @@
     </nav>
   </header>
   <main id="main-content">
-    <section class="section about-section" aria-labelledby="education-title">
+    <section class="journey-intro" data-game-intro aria-labelledby="journey-title">
       <div class="container">
+        <div class="journey-intro-copy">
+          <p class="eyebrow"><span></span> An Interactive About Page</p>
+          <h1 id="journey-title">Explore <span>My Journey</span></h1>
+          <p>Discover my story by completing three small challenges. Each level unlocks a new part of my personality and journey.</p>
+          <button class="button button-primary" type="button" data-start-game>
+            <span data-start-label>Start Game</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z"/></svg>
+          </button>
+          <p class="journey-control-guide">Move with <kbd>←</kbd> and <kbd>→</kbd>; jump with <kbd>↑</kbd> or <kbd>Space</kbd>. Touch controls are available on mobile.</p>
+        </div>
+        <ol class="journey-level-preview" aria-label="Three levels in my journey">
+          <li><span>01</span><strong>My Path in Education</strong><small>Learning</small></li>
+          <li><span>02</span><strong>My Interests</strong><small>Exploration</small></li>
+          <li><span>03</span><strong>Math &amp; Sports</strong><small>Final challenge</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="journey-game container" data-game-shell aria-label="Explore My Journey game" hidden>
+      <div class="journey-hud">
+        <div class="journey-level-label">
+          <span class="eyebrow"><span></span> Explore My Journey</span>
+          <strong data-level-label>Level 1/3 · My Path in Education</strong>
+        </div>
+        <div class="journey-progress-wrap">
+          <div class="journey-progress-track" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
+            <span data-progress-fill></span>
+          </div>
+          <span data-progress-label>0%</span>
+        </div>
+        <div class="journey-game-actions">
+          <button class="button button-small button-outline" type="button" data-restart-level>Restart Level</button>
+          <button class="button button-small button-outline" type="button" data-pause-game disabled>Pause</button>
+        </div>
+      </div>
+      <ol class="journey-level-tracker" aria-label="Game level progress">
+        <li data-level-card="0" class="is-current"><span>01</span><strong>Education</strong></li>
+        <li data-level-card="1"><span>02</span><strong>Interests</strong></li>
+        <li data-level-card="2"><span>03</span><strong>Math &amp; Sports</strong></li>
+      </ol>
+      <div class="journey-world">
+        <canvas class="journey-canvas" width="960" height="320" tabindex="0" aria-label="Platform game. Use left and right arrow keys to move and up arrow or space to jump."></canvas>
+        <div class="journey-overlay" data-game-overlay hidden></div>
+        <div class="journey-toast" data-game-toast aria-live="polite" hidden></div>
+      </div>
+      <div class="journey-controls" aria-label="Touch controls">
+        <div class="journey-touch-controls">
+          <button class="journey-touch-control" type="button" data-control="left" aria-label="Move left">←</button>
+          <button class="journey-touch-control journey-touch-jump" type="button" data-control="jump" aria-label="Jump">↑</button>
+          <button class="journey-touch-control" type="button" data-control="right" aria-label="Move right">→</button>
+        </div>
+        <p>Reach the finish marker to unlock the next part of my story.</p>
+      </div>
+      <p class="journey-sr-only" data-game-announcer aria-live="polite"></p>
+    </section>
+
+    <section class="section about-section" aria-labelledby="education-title" data-about-section="0" hidden>
+      <div class="container">
+        <p class="journey-unlock-message" data-unlock-message hidden></p>
         <div class="section-heading">
           <p class="eyebrow"><span></span> Background</p>
-          <h1 id="education-title">My Path in Education</h1>
+          <h2 id="education-title">My Path in Education</h2>
         </div>
         <div class="about-card education-card">
           <div class="about-card-icon" aria-hidden="true">
@@ -43,14 +102,21 @@
             <p>Currently, I am focused on learning more about cybersecurity. I actively participate in various courses and scholarship programs to expand my knowledge, improve my technical skills, and build a strong foundation for my future career in this field.</p>
           </div>
         </div>
+        <div class="about-section-action">
+          <button class="button button-primary" type="button" data-continue-level="1">
+            Continue to Level 2
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="section about-section about-interests" aria-labelledby="about-interests-title">
+    <section class="section about-section about-interests" aria-labelledby="about-interests-title" data-about-section="1" hidden>
       <div class="container">
+        <p class="journey-unlock-message" data-unlock-message hidden></p>
         <div class="section-heading">
           <p class="eyebrow"><span></span> Outside the Classroom</p>
-          <h2 id="about-interests-title">Interests</h2>
+          <h2 id="about-interests-title">My Interests</h2>
         </div>
         <div class="interest-grid">
           <article class="interest-card">
@@ -96,55 +162,67 @@
             <p>I am interested in identifying software bugs and security vulnerabilities by analyzing how applications and systems behave. I want to develop my debugging and problem-solving skills and learn how finding bugs can help make software more secure and reliable.</p>
           </article>
         </div>
+        <div class="about-section-action">
+          <button class="button button-primary" type="button" data-continue-level="2">
+            Continue to Level 3
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="section about-section" aria-labelledby="qualifications-title">
+    <section class="section about-section about-math-sports" aria-labelledby="math-sports-title" data-about-section="2" hidden>
       <div class="container">
+        <p class="journey-unlock-message" data-unlock-message hidden></p>
         <div class="section-heading">
-          <p class="eyebrow"><span></span> Academic Highlights</p>
-          <h2 id="qualifications-title">Qualifications</h2>
+          <p class="eyebrow"><span></span> Personal Passions</p>
+          <h2 id="math-sports-title">Math &amp; Sports</h2>
         </div>
-        <article class="about-card feature-card">
-          <div class="about-card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M8 4c0 4 8 4 8 8s-8 4-8 8M16 4c0 4-8 4-8 8s8 4 8 8"/></svg>
-          </div>
-          <div>
-            <h3>Mathematics</h3>
-            <p>I have a strong passion for mathematics and have achieved several achievements in this field. I have won medals in republic-level competitions.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section about-section about-sports" aria-labelledby="sports-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow"><span></span> Beyond Academics</p>
-          <h2 id="sports-title">Sports</h2>
+        <div class="math-sports-grid">
+          <article class="about-card feature-card">
+            <div class="about-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 4h14M5 20h14M8 4c0 4 8 4 8 8s-8 4-8 8M16 4c0 4-8 4-8 8s8 4 8 8"/></svg>
+            </div>
+            <div>
+              <h3>Mathematics</h3>
+              <p>I have a strong passion for mathematics and have achieved several achievements in this field. I have won medals in republic-level competitions.</p>
+            </div>
+          </article>
+          <section class="about-card sports-panel" aria-labelledby="sports-title">
+            <div class="sports-panel-heading">
+              <div class="about-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 3-2 3 2-1 4h-4L9 9ZM9 9 5 8M14 7l1-3M15 13l3 3M10 13l-2 4M18 8l2-2"/></svg>
+              </div>
+              <h3 id="sports-title">Sports</h3>
+            </div>
+            <div class="interest-grid sports-grid">
+              <article class="interest-card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 3-2 3 2-1 4h-4L9 9ZM9 9 5 8M14 7l1-3M15 13l3 3M10 13l-2 4M18 8l2-2"/></svg>
+                </div>
+                <h4>Football</h4>
+                <p>Along with academic studies, I like playing and watching football. I was engaged in professional football for <strong>2 years</strong> and took <strong>3rd place</strong> in the republic championship</p>
+              </article>
+              <article class="interest-card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 21h14M7 21v-2h10v2M8 19v-3l3-3-2-3 1-4 3 3 3-1-1 5 2 3v3M10 6 8 4"/></svg>
+                </div>
+                <h4>Chess</h4>
+                <p>I enjoy playing chess because it challenges me to think strategically, analyze different situations, and plan my next moves carefully. It helps me improve my concentration, logical thinking, and decision-making skills.</p>
+              </article>
+              <article class="interest-card">
+                <div class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.5 6.5c3.5 1.5 5.5 4 6.5 7M18.5 6.5c-3.5 1.5-5.5 4-6.5 7"/></svg>
+                </div>
+                <h4>Basketball</h4>
+                <p>I enjoy playing and watching basketball because I like its competitive nature and teamwork. It is a great way to stay active, improve coordination, and develop communication and team-building skills.</p>
+              </article>
+            </div>
+          </section>
         </div>
-        <div class="interest-grid">
-          <article class="interest-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 3-2 3 2-1 4h-4L9 9ZM9 9 5 8M14 7l1-3M15 13l3 3M10 13l-2 4M18 8l2-2"/></svg>
-            </div>
-            <h3>Football</h3>
-            <p>Along with academic studies, I like playing and watching football. I was engaged in professional football for <strong>2 years</strong> and took <strong>3rd place</strong> in the republic championship</p>
-          </article>
-          <article class="interest-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 21h14M7 21v-2h10v2M8 19v-3l3-3-2-3 1-4 3 3 3-1-1 5 2 3v3M10 6 8 4"/></svg>
-            </div>
-            <h3>Chess</h3>
-            <p>I enjoy playing chess because it challenges me to think strategically, analyze different situations, and plan my next moves carefully. It helps me improve my concentration, logical thinking, and decision-making skills.</p>
-          </article>
-          <article class="interest-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.5 6.5c3.5 1.5 5.5 4 6.5 7M18.5 6.5c-3.5 1.5-5.5 4-6.5 7"/></svg>
-            </div>
-            <h3>Basketball</h3>
-            <p>I enjoy playing and watching basketball because I like its competitive nature and teamwork. It is a great way to stay active, improve coordination, and develop communication and team-building skills.</p>
-          </article>
+        <div class="journey-victory" data-final-message hidden>
+          <p>You've completed my journey! Now you know a little more about me.</p>
+          <button class="button button-primary" type="button" data-replay-game>Play Again</button>
         </div>
       </div>
     </section>
@@ -171,5 +249,6 @@
       <p>&copy; <span data-year></span> Nihad. All rights reserved.</p>
     </div>
   </footer>
+  <script src="js/about-game.js" defer></script>
 </body>
 </html>
